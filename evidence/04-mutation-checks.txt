@@ -1,0 +1,209 @@
+=== Mutation 1: Bo loc owner o GET /api/bookings (exit=1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (302.3221ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.5087ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (21.0724ms)
+✔ hai lịch liền kề đều được nhận (32.5972ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (23.2732ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (15.7329ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (37.9536ms)
+✔ hủy lịch không tồn tại trả 404 (2.6886ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (19.43ms)
+✖ hành vi 1: GET /api/bookings?owner=Nam chỉ trả lịch của Nam kèm roomName (295.4957ms)
+✔ hành vi 2a: chuỗi lặp trùng một phần với skipConflicts=true chỉ tạo các tuần còn trống (48.4524ms)
+✔ hành vi 2b: chuỗi lặp trùng toàn bộ tuần trả 409 không có partialConflict (34.4186ms)
+✔ hành vi 3a: số tuần lặp ngoài khoảng 2..12 bị từ chối 400 và không lưu (7.0732ms)
+✔ hành vi 3b: khung giờ của lịch đã hủy được phép đặt lại (50.9649ms)
+✔ hành vi 4a: hủy các buổi còn lại ở tuần 2 chỉ hủy tuần 2 và tuần 3 (43.9768ms)
+✔ hành vi 4b: hủy các buổi còn lại trên chuỗi hỗn hợp chỉ hủy buổi chưa bắt đầu (29.6802ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 692.5922
+
+✖ failing tests:
+
+test at tests\bookings-characterization.test.js:18:1
+✖ hành vi 1: GET /api/bookings?owner=Nam chỉ trả lịch của Nam kèm roomName (295.4957ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(response.body.every((item) => item.owner === 'Nam'))
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUS/Documents/Rekkei/AI%20Driven/ss11/CNTT1_AIDD_Session11_Ex09/tests/bookings-characterization.test.js:22:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+
+=== Mutation 2: Bo !skipConflicts khi kiem tra trung mot phan tuan (exit=1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (306.6682ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.5847ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (24.4083ms)
+✔ hai lịch liền kề đều được nhận (32.4295ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (20.9272ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (17.1161ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (35.6355ms)
+✔ hủy lịch không tồn tại trả 404 (2.4116ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (17.9136ms)
+✔ hành vi 1: GET /api/bookings?owner=Nam chỉ trả lịch của Nam kèm roomName (294.7954ms)
+✖ hành vi 2a: chuỗi lặp trùng một phần với skipConflicts=true chỉ tạo các tuần còn trống (30.0738ms)
+✔ hành vi 2b: chuỗi lặp trùng toàn bộ tuần trả 409 không có partialConflict (38.743ms)
+✔ hành vi 3a: số tuần lặp ngoài khoảng 2..12 bị từ chối 400 và không lưu (7.1871ms)
+✔ hành vi 3b: khung giờ của lịch đã hủy được phép đặt lại (43.5777ms)
+✔ hành vi 4a: hủy các buổi còn lại ở tuần 2 chỉ hủy tuần 2 và tuần 3 (45.0327ms)
+✔ hành vi 4b: hủy các buổi còn lại trên chuỗi hỗn hợp chỉ hủy buổi chưa bắt đầu (31.3279ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 682.147
+
+✖ failing tests:
+
+test at tests\bookings-characterization.test.js:27:1
+✖ hành vi 2a: chuỗi lặp trùng một phần với skipConflicts=true chỉ tạo các tuần còn trống (30.0738ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 201
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUS/Documents/Rekkei/AI%20Driven/ss11/CNTT1_AIDD_Session11_Ex09/tests/bookings-characterization.test.js:37:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+=== Mutation 3: Noi dieu kien weeks tu 2..12 sang 1..20 (exit=1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (314.3365ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (5.3142ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (27.9942ms)
+✔ hai lịch liền kề đều được nhận (45.4768ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (23.646ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (18.1926ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (34.8269ms)
+✔ hủy lịch không tồn tại trả 404 (1.8408ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (17.2043ms)
+✔ hành vi 1: GET /api/bookings?owner=Nam chỉ trả lịch của Nam kèm roomName (284.5339ms)
+✔ hành vi 2a: chuỗi lặp trùng một phần với skipConflicts=true chỉ tạo các tuần còn trống (54.2942ms)
+✔ hành vi 2b: chuỗi lặp trùng toàn bộ tuần trả 409 không có partialConflict (47.0516ms)
+✖ hành vi 3a: số tuần lặp ngoài khoảng 2..12 bị từ chối 400 và không lưu (18.887ms)
+✔ hành vi 3b: khung giờ của lịch đã hủy được phép đặt lại (48.7057ms)
+✔ hành vi 4a: hủy các buổi còn lại ở tuần 2 chỉ hủy tuần 2 và tuần 3 (38.4727ms)
+✔ hành vi 4b: hủy các buổi còn lại trên chuỗi hỗn hợp chỉ hủy buổi chưa bắt đầu (31.843ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 700.2187
+
+✖ failing tests:
+
+test at tests\bookings-characterization.test.js:61:1
+✖ hành vi 3a: số tuần lặp ngoài khoảng 2..12 bị từ chối 400 và không lưu (18.887ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUS/Documents/Rekkei/AI%20Driven/ss11/CNTT1_AIDD_Session11_Ex09/tests/bookings-characterization.test.js:63:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+=== Mutation 4: Bo loc isBookingNotStarted trong nhanh following (exit=1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (291.8781ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.435ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (25.855ms)
+✔ hai lịch liền kề đều được nhận (34.935ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (23.4589ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (14.5692ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (30.234ms)
+✔ hủy lịch không tồn tại trả 404 (2.5479ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (21.0937ms)
+✔ hành vi 1: GET /api/bookings?owner=Nam chỉ trả lịch của Nam kèm roomName (281.1868ms)
+✔ hành vi 2a: chuỗi lặp trùng một phần với skipConflicts=true chỉ tạo các tuần còn trống (48.7362ms)
+✔ hành vi 2b: chuỗi lặp trùng toàn bộ tuần trả 409 không có partialConflict (39.8321ms)
+✔ hành vi 3a: số tuần lặp ngoài khoảng 2..12 bị từ chối 400 và không lưu (6.4886ms)
+✔ hành vi 3b: khung giờ của lịch đã hủy được phép đặt lại (45.1738ms)
+✔ hành vi 4a: hủy các buổi còn lại ở tuần 2 chỉ hủy tuần 2 và tuần 3 (43.3879ms)
+✖ hành vi 4b: hủy các buổi còn lại trên chuỗi hỗn hợp chỉ hủy buổi chưa bắt đầu (31.1988ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 681.0656
+
+✖ failing tests:
+
+test at tests\bookings-characterization.test.js:108:1
+✖ hành vi 4b: hủy các buổi còn lại trên chuỗi hỗn hợp chỉ hủy buổi chưa bắt đầu (31.1988ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   14,
+  +   15,
+      16
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUS/Documents/Rekkei/AI%20Driven/ss11/CNTT1_AIDD_Session11_Ex09/tests/bookings-characterization.test.js:127:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 14, 15, 16 ],
+    expected: [ 16 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+

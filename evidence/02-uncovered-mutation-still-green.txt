@@ -1,0 +1,22 @@
+=== MUTATION CHECK BEFORE NEW TESTS (bỏ lọc owner ở GET /api/bookings) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (304.805ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.5083ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (23.0783ms)
+✔ hai lịch liền kề đều được nhận (29.1511ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (19.6851ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (11.6116ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (28.7789ms)
+✔ hủy lịch không tồn tại trả 404 (2.3883ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (16.77ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 600.0277

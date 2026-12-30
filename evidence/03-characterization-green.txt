@@ -1,0 +1,29 @@
+=== npm test (characterization tests added - GREEN immediately) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (367.2588ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.9554ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (44.4391ms)
+✔ hai lịch liền kề đều được nhận (30.7591ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (21.1511ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (13.8384ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (33.8298ms)
+✔ hủy lịch không tồn tại trả 404 (1.9758ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (19.429ms)
+✔ hành vi 1: GET /api/bookings?owner=Nam chỉ trả lịch của Nam kèm roomName (286.2966ms)
+✔ hành vi 2a: chuỗi lặp trùng một phần với skipConflicts=true chỉ tạo các tuần còn trống (40.2247ms)
+✔ hành vi 2b: chuỗi lặp trùng toàn bộ tuần trả 409 không có partialConflict (37.3212ms)
+✔ hành vi 3a: số tuần lặp ngoài khoảng 2..12 bị từ chối 400 và không lưu (10.8662ms)
+✔ hành vi 3b: khung giờ của lịch đã hủy được phép đặt lại (63.3837ms)
+✔ hành vi 4a: hủy các buổi còn lại ở tuần 2 chỉ hủy tuần 2 và tuần 3 (43.4377ms)
+✔ hành vi 4b: hủy các buổi còn lại trên chuỗi hỗn hợp chỉ hủy buổi chưa bắt đầu (32.6906ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 693.7076
